@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogStream 50K (Lite) — Zero-Jank Virtualized Terminal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>LogStream 50K <span class="badge">LITE</span></h1>
+        <span class="subtitle">Zero-Jank Virtualized Terminal</span>
+      </div>
+      <div class="stats-bar" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Total Logs</span>
+          <span class="stat-value" id="stat-total">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Filtered</span>
+          <span class="stat-value" id="stat-filtered">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Active DOM Nodes</span>
+          <span class="stat-value ok" id="stat-dom">0 / 60</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">FPS</span>
+          <span class="stat-value" id="stat-fps">60</span>
+        </div>
+        <div class="stat sparkline-wrap">
+          <span class="stat-label">Error Rate</span>
+          <canvas id="error-sparkline" width="120" height="24" title="Live Error Rate (last 60 ticks)"></canvas>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Log Controls">
+      <div class="level-filters" role="group" aria-label="Filter by log level">
+        <button class="filter-btn active" data-level="ALL">ALL</button>
+        <button class="filter-btn info" data-level="INFO">INFO</button>
+        <button class="filter-btn warn" data-level="WARN">WARN</button>
+        <button class="filter-btn error" data-level="ERROR">ERROR</button>
+        <button class="filter-btn debug" data-level="DEBUG">DEBUG</button>
+      </div>
+
+      <div class="search-group">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search logs (e.g. timeout, auth, 502)..."
+          autocomplete="off"
+          aria-label="Search logs"
+        />
+        <button id="regex-toggle" class="icon-btn" title="Toggle Regular Expression mode" aria-pressed="false">.*</button>
+        <span id="match-count" class="match-count">0 / 0</span>
+        <button id="prev-match" class="nav-btn" title="Previous Match (Shift+Enter)" disabled>▲</button>
+        <button id="next-match" class="nav-btn" title="Next Match (Enter)" disabled>▼</button>
+      </div>
+
+      <div class="stream-controls">
+        <button id="toggle-stream" class="action-btn pause">⏸ Pause Stream</button>
+      </div>
+    </section>
+
+    <div id="regex-error" class="regex-error hidden" role="alert"></div>
+
+    <main class="viewport-wrapper">
+      <div id="viewport" class="viewport" tabindex="0" aria-label="Virtualized log output">
+        <div id="spacer" class="spacer">
+          <div id="pool-container" class="pool-container"></div>
+        </div>
+      </div>
+
+      <button id="jump-latest" class="jump-latest hidden" aria-label="Jump to latest logs">
+        ↓ Jump to Latest
+      </button>
+    </main>
+  </div>
+
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
